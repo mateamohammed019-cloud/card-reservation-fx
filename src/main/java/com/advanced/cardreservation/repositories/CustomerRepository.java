@@ -30,8 +30,7 @@ public final class CustomerRepository {
         while (rows.next()) {
             Customer c = new Customer(); c.setId(rows.getInt("CustomerId")); c.setFullName(rows.getString("FullName"));
             c.setPersonalPhone(rows.getString("PersonalPhone")); c.setSystemPhone(rows.getString("SystemPhone"));
-            java.sql.Timestamp createdAt = rows.getTimestamp("CreatedAt");
-            c.setCreatedAt(createdAt == null ? null : createdAt.toLocalDateTime());
+            c.setCreatedAt(DatabaseHelper.localDateTime(rows, "CreatedAt"));
             c.setReservationsCount(rows.getInt("ReservationsCount")); result.add(c);
         }
         return result;

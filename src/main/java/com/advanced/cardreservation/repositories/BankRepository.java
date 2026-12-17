@@ -58,8 +58,7 @@ public final class BankRepository {
             bank.setId(rows.getInt("BankId"));
             bank.setBankName(rows.getString("BankName"));
             bank.setNotes(rows.getString("Notes"));
-            java.sql.Timestamp createdAt = rows.getTimestamp("CreatedAt");
-            bank.setCreatedAt(createdAt == null ? null : createdAt.toLocalDateTime());
+            bank.setCreatedAt(DatabaseHelper.localDateTime(rows, "CreatedAt"));
             bank.setReservationsCount(rows.getInt("ReservationsCount"));
             result.add(bank);
         }

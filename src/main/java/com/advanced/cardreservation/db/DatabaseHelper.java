@@ -50,6 +50,17 @@ public final class DatabaseHelper {
         }
     }
 
+    /**
+     * Reads SQL Server datetime values from the detached CachedRowSet.
+     * CachedRowSet exposes jTDS datetime2 values as strings, so getTimestamp()
+     * cannot convert them reliably.
+     */
+    public static LocalDateTime localDateTime(ResultSet rows, String column) throws SQLException {
+        String value = rows.getString(column);
+        if (value == null || value.isBlank()) return null;
+        return Timestamp.valueOf(value.trim()).toLocalDateTime();
+    }
+
     private static Connection openConnection() throws SQLException {
         ConnectionProvider provider = testConnectionProvider;
         return provider == null ? Database.get().openConnection() : provider.open();

@@ -8,10 +8,12 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
+import javafx.geometry.Pos;
 
 import java.util.List;
 import java.util.Optional;
@@ -273,6 +275,17 @@ public abstract class MasterController {
     protected final <S> void addColumn(TableView<S> table, String title, String property, int width) {
         TableColumn<S, Object> column = new TableColumn<>(title);
         column.setCellValueFactory(new PropertyValueFactory<>(property));
+        column.setCellFactory(ignored -> new TableCell<>() {
+            {
+                setAlignment(Pos.CENTER);
+            }
+
+            @Override
+            protected void updateItem(Object item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty || item == null ? null : item.toString());
+            }
+        });
         column.setPrefWidth(width);
         table.getColumns().add(column);
     }

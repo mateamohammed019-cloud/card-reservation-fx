@@ -11,7 +11,6 @@ import java.util.List;
 import java.math.BigDecimal;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Timestamp;
 import java.sql.Date;
 
 /** مستودع الحجوزات: كل العمليات تمر عبر dbo.sp_Reservations مع @Action. */
@@ -112,8 +111,7 @@ public final class ReservationRepository {
             item.setIssueDate(issueDate == null ? null : issueDate.toLocalDate());
             item.setExpiryDate(expiryDate == null ? null : expiryDate.toLocalDate());
             item.setNotes(text(rows, "Notes"));
-            Timestamp createdAt = rows.getTimestamp("CreatedAt");
-            item.setCreatedAt(createdAt == null ? null : createdAt.toLocalDateTime());
+            item.setCreatedAt(DatabaseHelper.localDateTime(rows, "CreatedAt"));
             result.add(item);
         }
         return result;

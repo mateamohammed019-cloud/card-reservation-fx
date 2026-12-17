@@ -32,8 +32,7 @@ public final class CustomerBankAccountRepository {
             a.setCustomerId(rows.getInt("CustomerId")); a.setCustomerName(rows.getString("CustomerName"));
             a.setBankId(rows.getInt("BankId")); a.setBankName(rows.getString("BankName"));
             a.setAccountNumber(rows.getString("AccountNumber"));
-            java.sql.Timestamp createdAt = rows.getTimestamp("CreatedAt");
-            a.setCreatedAt(createdAt == null ? null : createdAt.toLocalDateTime());
+            a.setCreatedAt(DatabaseHelper.localDateTime(rows, "CreatedAt"));
             a.setReservationsCount(rows.getInt("ReservationsCount")); result.add(a);
         }
         return result;

@@ -61,8 +61,7 @@ public final class ReferrerRepository {
             referrer.setFullName(rows.getString("FullName"));
             referrer.setPhone(rows.getString("Phone"));
             referrer.setNotes(rows.getString("Notes"));
-            java.sql.Timestamp createdAt = rows.getTimestamp("CreatedAt");
-            referrer.setCreatedAt(createdAt == null ? null : createdAt.toLocalDateTime());
+            referrer.setCreatedAt(DatabaseHelper.localDateTime(rows, "CreatedAt"));
             referrer.setReservationsCount(rows.getInt("ReservationsCount"));
             result.add(referrer);
         }
