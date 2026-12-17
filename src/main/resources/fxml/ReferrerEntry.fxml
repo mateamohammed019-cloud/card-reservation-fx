@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToolBar?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            prefWidth="760" prefHeight="460"
+            nodeOrientation="RIGHT_TO_LEFT" styleClass="form-pane">
+
+    <top>
+        <VBox spacing="8" styleClass="filter-box">
+            <Label text="المحيلون: الوسطاء في جلب البطاقات" styleClass="section-title"/>
+            <ToolBar styleClass="form-toolbar">
+                <items>
+                    <Button fx:id="newButton" text="جديد" onAction="#newItem" styleClass="toolbar-button"/>
+                    <Button fx:id="saveButton" text="حفظ" onAction="#save" styleClass="primary-button"/>
+                    <Button fx:id="editButton" text="تعديل" onAction="#edit" styleClass="toolbar-button"/>
+                    <Button fx:id="deleteButton" text="حذف" onAction="#delete" styleClass="danger-button"/>
+                    <Button fx:id="printButton" text="طباعة" onAction="#print" styleClass="toolbar-button"/>
+                    <Button fx:id="showButton" text="عرض" onAction="#showAll" styleClass="toolbar-button"/>
+                </items>
+            </ToolBar>
+        </VBox>
+    </top>
+
+    <center>
+        <GridPane hgap="14" vgap="12" styleClass="form-grid">
+            <columnConstraints>
+                <ColumnConstraints prefWidth="160"/>
+                <ColumnConstraints prefWidth="460" hgrow="ALWAYS"/>
+            </columnConstraints>
+            <children>
+                <Label text="الاسم الكامل *" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <TextField fx:id="fullNameField" promptText="اسم المحيل" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                <Label text="رقم الهاتف *" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <TextField fx:id="phoneField" promptText="09xxxxxxxx" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                <Label text="ملاحظات" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <TextField fx:id="notesField" promptText="ملاحظات اختيارية" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+            </children>
+        </GridPane>
+    </center>
+
+    <bottom>
+        <Label text="جديد تُنظّف الحقول | عرض يفتح جدول المحيلين | انقر مرتين على صف لإرجاع بياناته"
+               styleClass="status-bar"/>
+    </bottom>
+</BorderPane>

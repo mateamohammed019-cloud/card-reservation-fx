@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToolBar?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.VBox?>
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" prefWidth="820" prefHeight="500" nodeOrientation="RIGHT_TO_LEFT" styleClass="form-pane">
+    <top><VBox spacing="8" styleClass="filter-box"><Label text="ربط حساب مصرفي بزبون" styleClass="section-title"/><ToolBar styleClass="form-toolbar"><items>
+        <Button fx:id="newButton" text="جديد" onAction="#newItem" styleClass="toolbar-button"/><Button fx:id="saveButton" text="حفظ" onAction="#save" styleClass="primary-button"/><Button fx:id="editButton" text="تعديل" onAction="#edit" styleClass="toolbar-button"/><Button fx:id="deleteButton" text="حذف" onAction="#delete" styleClass="danger-button"/><Button fx:id="printButton" text="طباعة" onAction="#print" styleClass="toolbar-button"/><Button fx:id="showButton" text="عرض" onAction="#showAll" styleClass="toolbar-button"/>
+    </items></ToolBar></VBox></top>
+    <center><GridPane hgap="14" vgap="12" styleClass="form-grid"><columnConstraints><ColumnConstraints prefWidth="170"/><ColumnConstraints prefWidth="460" hgrow="ALWAYS"/></columnConstraints><children>
+        <Label text="الزبون *" GridPane.columnIndex="0" GridPane.rowIndex="0"/><ComboBox fx:id="customerCombo" promptText="اختر الزبون" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label text="المصرف *" GridPane.columnIndex="0" GridPane.rowIndex="1"/><ComboBox fx:id="bankCombo" promptText="اختر المصرف" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <Label text="رقم الحساب *" GridPane.columnIndex="0" GridPane.rowIndex="2"/><TextField fx:id="accountNumberField" promptText="أدخل رقم الحساب" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+    </children></GridPane></center><bottom><Label text="يمكن لكل زبون امتلاك حسابات في عدة مصارف" styleClass="status-bar"/></bottom>
+</BorderPane>
