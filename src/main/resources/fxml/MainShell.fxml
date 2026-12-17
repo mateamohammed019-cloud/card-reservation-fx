@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            prefWidth="1240" prefHeight="760"
+            nodeOrientation="RIGHT_TO_LEFT">
+
+    <top>
+        <VBox>
+            <MenuBar>
+                <menus>
+                    <Menu text="القائمة">
+                        <items>
+                            <MenuItem text="الشاشة الرئيسية" onAction="#showDashboard"/>
+                            <MenuItem text="الحجوزات" onAction="#showReservations"/>
+                            <SeparatorMenuItem/>
+                            <MenuItem text="أنواع الحجز" onAction="#showTypes"/>
+                            <MenuItem text="حالات المعاملة" onAction="#showStatuses"/>
+                            <MenuItem text="المحيلون" onAction="#showReferrers"/>
+                            <MenuItem text="الزبائن" onAction="#showCustomers"/>
+                            <MenuItem text="أنواع الحصص" onAction="#showQuotaTypes"/>
+                            <MenuItem text="حسابات الزبائن بالمصارف" onAction="#showCustomerBankAccounts"/>
+                            <MenuItem text="المصارف الليبية" onAction="#showBanks"/>
+                            <SeparatorMenuItem/>
+                            <MenuItem text="خروج" onAction="#exit"/>
+                        </items>
+                    </Menu>
+                    <Menu text="مساعدة">
+                        <items>
+                            <MenuItem text="عن التطبيق" onAction="#about"/>
+                        </items>
+                    </Menu>
+                </menus>
+            </MenuBar>
+            <HBox spacing="12" styleClass="top-header">
+                <VBox HBox.hgrow="ALWAYS">
+                    <Label text="إدارة حجوزات البطاقات" styleClass="app-title"/>
+                    <Label text="نظام إدارة المعاملات والبطاقات للأغراض الشخصية" styleClass="dash-subtitle"/>
+                </VBox>
+                <Button text="الشاشة الرئيسية" onAction="#showDashboard" styleClass="nav-button"/>
+                <Button text="＋ حجز جديد" onAction="#showReservations" styleClass="primary-button"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <left>
+        <VBox spacing="6" prefWidth="215" styleClass="sidebar">
+            <Label text="القائمة الرئيسية" styleClass="sidebar-title"/>
+            <Button text="لوحة التحكم" onAction="#showDashboard" styleClass="nav-button" maxWidth="1.7976931348623157E308"/>
+            <Button text="الحجوزات" onAction="#showReservations" styleClass="nav-button" maxWidth="1.7976931348623157E308"/>
+            <Label text="الإعدادات الأساسية" styleClass="sidebar-title"/>
+            <Button text="أنواع الحجز" onAction="#showTypes" styleClass="nav-button" maxWidth="1.7976931348623157E308"/>
+            <Button text="حالات المعاملة" onAction="#showStatuses" styleClass="nav-button" maxWidth="1.7976931348623157E308"/>
+            <Button text="المحيلون" onAction="#showReferrers" styleClass="nav-button" maxWidth="1.7976931348623157E308"/>
+            <Button text="الزبائن" onAction="#showCustomers" styleClass="nav-button" maxWidth="1.7976931348623157E308"/>
+            <Button text="أنواع الحصص" onAction="#showQuotaTypes" styleClass="nav-button" maxWidth="1.7976931348623157E308"/>
+            <Button text="حسابات الزبائن بالمصارف" onAction="#showCustomerBankAccounts" styleClass="nav-button" maxWidth="1.7976931348623157E308"/>
+            <Button text="المصارف الليبية" onAction="#showBanks" styleClass="nav-button" maxWidth="1.7976931348623157E308"/>
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="contentArea" styleClass="content-area"/>
+    </center>
+
+    <bottom>
+        <Label text="جاهز" styleClass="status-bar"/>
+    </bottom>
+</BorderPane>

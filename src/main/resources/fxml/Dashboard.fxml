@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane xmlns:fx="http://javafx.com/fxml/1"
+            fitToWidth="true" nodeOrientation="RIGHT_TO_LEFT"
+            styleClass="dashboard-scroll">
+
+    <content>
+        <VBox spacing="16" styleClass="dashboard-root">
+
+            <HBox spacing="12" styleClass="dash-header">
+                <VBox HBox.hgrow="ALWAYS">
+                    <Label text="لوحة التحكم" styleClass="dash-title"/>
+                    <Label text="نظرة سريعة على أهم مؤشرات المعاملات" styleClass="dash-subtitle"/>
+                </VBox>
+                <VBox alignment="CENTER_RIGHT" spacing="2">
+                    <Label fx:id="lastUpdateLabel" text="آخر تحديث: --" styleClass="dash-subtitle"/>
+                    <Button text="＋ حجز جديد" onAction="#newReservation" styleClass="primary-button"/>
+                </VBox>
+            </HBox>
+
+            <GridPane hgap="14" vgap="14">
+                <columnConstraints>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="33.3"/>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="33.3"/>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="33.3"/>
+                </columnConstraints>
+                <children>
+                    <VBox spacing="6" styleClass="dash-card" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <Label text="إجمالي المعاملات" styleClass="dash-label"/>
+                        <Label fx:id="totalTransactionsLabel" text="0" styleClass="dash-number"/>
+                    </VBox>
+                    <VBox spacing="6" styleClass="dash-card accent-green" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <Label text="المعاملات المشتراة (تم التنفيذ)" styleClass="dash-label"/>
+                        <Label fx:id="purchasedLabel" text="0" styleClass="dash-number"/>
+                    </VBox>
+                    <VBox spacing="6" styleClass="dash-card accent-blue" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                        <Label text="إجمالي المبلغ المحجوز بالدولار" styleClass="dash-label"/>
+                        <Label fx:id="reservedUsdLabel" text="0" styleClass="dash-number"/>
+                    </VBox>
+
+                    <VBox spacing="6" styleClass="dash-card accent-orange" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                        <Label text="إجمالي تكلفة الشحن" styleClass="dash-label"/>
+                        <Label fx:id="shippingLabel" text="0" styleClass="dash-number"/>
+                    </VBox>
+                    <VBox spacing="6" styleClass="dash-card accent-purple" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <Label text="عدد المصارف" styleClass="dash-label"/>
+                        <Label fx:id="banksLabel" text="0" styleClass="dash-number"/>
+                    </VBox>
+                    <VBox spacing="6" styleClass="dash-card accent-teal" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                        <Label text="عدد المحيلين" styleClass="dash-label"/>
+                        <Label fx:id="referrersLabel" text="0" styleClass="dash-number"/>
+                    </VBox>
+                </children>
+            </GridPane>
+
+            <GridPane hgap="14" vgap="14">
+                <columnConstraints>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="33.3"/>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="33.3"/>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="33.3"/>
+                </columnConstraints>
+                <children>
+                    <VBox spacing="8" styleClass="dash-panel" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <Label text="الحجوزات حسب النوع" styleClass="section-title"/>
+                        <TableView fx:id="typeTable" prefHeight="220">
+                            <placeholder><Label text="لا توجد بيانات"/></placeholder>
+                        </TableView>
+                    </VBox>
+                    <VBox spacing="8" styleClass="dash-panel" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <Label text="المعاملات حسب الحالة" styleClass="section-title"/>
+                        <TableView fx:id="statusTable" prefHeight="220">
+                            <placeholder><Label text="لا توجد بيانات"/></placeholder>
+                        </TableView>
+                    </VBox>
+                    <VBox spacing="8" styleClass="dash-panel" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                        <Label text="أعلى المصارف حجزاً" styleClass="section-title"/>
+                        <TableView fx:id="banksTable" prefHeight="220">
+                            <placeholder><Label text="لا توجد بيانات"/></placeholder>
+                        </TableView>
+                    </VBox>
+                </children>
+            </GridPane>
+
+            <HBox spacing="10">
+                <Button text="عرض كل الحجوزات" onAction="#showReservations" styleClass="primary-button"/>
+                <Button text="عرض المصارف" onAction="#showBanks" styleClass="toolbar-button"/>
+            </HBox>
+
+        </VBox>
+    </content>
+</ScrollPane>

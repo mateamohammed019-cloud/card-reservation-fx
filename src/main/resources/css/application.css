@@ -1,0 +1,230 @@
+.root {
+    -fx-font-family: "Tahoma", "Arial";
+    -fx-font-size: 13px;
+    -fx-background-color: #f4f6fb;
+}
+
+/* ---------- عناصر مشتركة ---------- */
+.section-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f2d3d;
+}
+
+.filter-box {
+    -fx-padding: 12 18 10 18;
+    -fx-background-color: #ffffff;
+    -fx-border-color: #dfe6f0;
+    -fx-border-width: 0 0 1 0;
+}
+
+.form-pane {
+    -fx-padding: 14 18 14 18;
+}
+
+/* مسافة واضحة بين شريط الأزرار وحقول الإدخال في كل فورمات الماستر */
+.form-grid {
+    -fx-padding: 26 28 22 28;
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 12;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 12;
+    -fx-effect: dropshadow(gaussian, #1e293b0f, 10, 0, 0, 3);
+}
+
+.form-toolbar {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-spacing: 8;
+}
+
+.form-actions {
+    -fx-padding: 10 0 0 0;
+}
+
+.button:disabled {
+    -fx-opacity: 0.45;
+    -fx-cursor: default;
+}
+
+.display-table {
+    -fx-font-size: 13px;
+}
+
+.status-bar {
+    -fx-padding: 7 16 7 16;
+    -fx-background-color: #e8edf5;
+    -fx-text-fill: #34495e;
+}
+
+.text-field, .date-picker, .combo-box {
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-color: #d5dde8;
+    -fx-padding: 6 8 6 8;
+}
+
+.text-field:focused, .date-picker:focused, .combo-box:focused {
+    -fx-border-color: #4a90d9;
+}
+
+.button {
+    -fx-background-radius: 6;
+    -fx-padding: 7 14 7 14;
+    -fx-cursor: hand;
+}
+
+.primary-button {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.primary-button:hover { -fx-background-color: #1d4ed8; }
+
+.danger-button {
+    -fx-background-color: #dc2626;
+    -fx-text-fill: white;
+}
+
+.danger-button:hover { -fx-background-color: #b91c1c; }
+
+.toolbar-button { -fx-background-color: #e8eef7; }
+.toolbar-button:hover { -fx-background-color: #d8e3f2; }
+
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #dfe6f0;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+
+.table-view .column-header {
+    -fx-background-color: #eef3fa;
+    -fx-size: 34;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #334155;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_RIGHT;
+}
+
+.table-row-cell:odd { -fx-background-color: #f8fafc; }
+.table-row-cell:selected { -fx-background-color: #dbeafe; }
+.table-row-cell:hover { -fx-background-color: #eff6ff; }
+
+/* ---------- القشرة والقائمة الجانبية ---------- */
+.top-header {
+    -fx-padding: 12 20 12 20;
+    -fx-background-color: linear-gradient(to right, #1e3a8a, #2563eb);
+}
+
+.top-header .label { -fx-text-fill: white; }
+
+.app-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.top-header .dash-subtitle {
+    -fx-text-fill: #dbeafe;
+    -fx-font-size: 12px;
+}
+
+.sidebar {
+    -fx-padding: 18 12 18 12;
+    -fx-background-color: #ffffff;
+    -fx-border-color: #dfe6f0;
+    -fx-border-width: 0 1 0 0;
+}
+
+.sidebar-title {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #94a3b8;
+    -fx-padding: 12 8 4 8;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #334155;
+    -fx-alignment: CENTER_RIGHT;
+    -fx-padding: 9 14 9 14;
+}
+
+.nav-button:hover {
+    -fx-background-color: #eff6ff;
+    -fx-text-fill: #1d4ed8;
+}
+
+.content-area {
+    -fx-background-color: #f4f6fb;
+}
+
+/* ---------- لوحة التحكم ---------- */
+.dashboard-scroll {
+    -fx-background: #f4f6fb;
+    -fx-border-width: 0;
+}
+
+.dashboard-root {
+    -fx-padding: 20 22 24 22;
+}
+
+.dash-header {
+    -fx-padding: 4 2 8 2;
+}
+
+.dash-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e293b;
+}
+
+.dash-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: #64748b;
+}
+
+.dash-card {
+    -fx-padding: 18 20 18 20;
+    -fx-spacing: 8;
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-effect: dropshadow(gaussian, #1e293b18, 10, 0, 0, 3);
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 12;
+}
+
+.dash-card.accent-green { -fx-border-color: #86efac; -fx-border-width: 0 0 4 0; }
+.dash-card.accent-blue  { -fx-border-color: #93c5fd; -fx-border-width: 0 0 4 0; }
+.dash-card.accent-orange{ -fx-border-color: #fdba74; -fx-border-width: 0 0 4 0; }
+.dash-card.accent-purple{ -fx-border-color: #c4b5fd; -fx-border-width: 0 0 4 0; }
+.dash-card.accent-teal  { -fx-border-color: #5eead4; -fx-border-width: 0 0 4 0; }
+
+.dash-label {
+    -fx-font-size: 13px;
+    -fx-text-fill: #64748b;
+}
+
+.dash-number {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1d4ed8;
+}
+
+.accent-green .dash-number { -fx-text-fill: #15803d; }
+.accent-blue .dash-number  { -fx-text-fill: #1d4ed8; }
+.accent-orange .dash-number{ -fx-text-fill: #c2410c; }
+.accent-purple .dash-number{ -fx-text-fill: #7c3aed; }
+.accent-teal .dash-number  { -fx-text-fill: #0f766e; }
+
+.dash-panel {
+    -fx-padding: 12 14 14 14;
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 12;
+    -fx-effect: dropshadow(gaussian, #1e293b12, 8, 0, 0, 2);
+}

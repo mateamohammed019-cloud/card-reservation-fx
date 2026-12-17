@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- فورم العرض الموحّد: كل شاشات العرض تستخدم هذا الملف وتضيف أعمدتها برمجياً -->
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            prefWidth="1120" prefHeight="680"
+            nodeOrientation="RIGHT_TO_LEFT"
+            styleClass="form-pane">
+
+    <top>
+        <VBox spacing="4" styleClass="filter-box">
+            <Label fx:id="titleLabel" text="عرض السجلات" styleClass="section-title"/>
+            <Label fx:id="statusLabel" text="عدد السجلات: 0" styleClass="dash-subtitle"/>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="table" prefHeight="480" styleClass="display-table">
+            <placeholder>
+                <Label text="لا توجد سجلات"/>
+            </placeholder>
+        </TableView>
+    </center>
+
+    <bottom>
+        <HBox spacing="10" styleClass="form-actions">
+            <Button fx:id="backButton" text="رجوع إلى الفورم" onAction="#goBack"
+                    styleClass="toolbar-button"/>
+        </HBox>
+    </bottom>
+</BorderPane>
