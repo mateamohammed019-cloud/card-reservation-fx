@@ -13,14 +13,34 @@ import java.time.LocalDateTime;
 import javax.sql.rowset.CachedRowSet;
 import javax.sql.rowset.RowSetProvider;
 
-/** استدعاء مبسط للإجراءات المخزنة مع إغلاق موارد JDBC تلقائياً. */
+/**
+ * مساعد مبسط لاستدعاء الإجراءات المخزنة في قاعدة البيانات.
+ * <p>
+ * يبني أوامر استدعاء الإجراءات المخزنة باستخدام معاملات موضعية،
+ * ويفتح الاتصال عبر {@link Database} (أو موفر اختبار بديل)، ثم ينفذ
+ * القراءة أو التعديل مع إغلاق موارد JDBC تلقائياً. نتائج القراءة تُنسخ
+ * إلى {@link CachedRowSet} منفصل حتى يبقى استخدامها ممكناً بعد إغلاق الاتصال.
+ * </p>
+ */
 public final class DatabaseHelper {
 
     private static volatile ConnectionProvider testConnectionProvider;
 
     private DatabaseHelper() { }
 
-    /** ينفذ إجراء قراءة ويعيد نسخة منفصلة من النتائج ليتعامل معها Repository. */
+    /**
+     * ينفذ إجراءً مخزناً للقراءة ويعيد النتائج في نسخة منفصلة.
+     * <p>
+     * تُربط القيم الممررة كمعاملات موضعية حسب ترتيبها، ثم تُنسخ نتيجة
+     * {@link ResultSet} الأصلية إلى {@link CachedRowSet} منفصل ليتمكن
+     * المستودع من قراءتها بعد إغلاق الاتصال والعبارة.
+     * </p>
+     *
+     * @param procedure اسم الإجراء المخزن المراد استدعاؤه
+     * @param values قيم المعاملات الموضعية بالترتيب؛ يمكن تمرير {@link SqlParameter}
+     *               أو قيم عادية سيتم تغليفها تلقائياً
+     * @return {@link ResultSet} منفصل (من نوع {@link CachedRowSet}) يحتوي على صفوف النتيجة
+     */
     public static ResultSet rows(String procedure, Object... values) {
         CachedRowSet cached = null;
         SqlParameter[] parameters = toParameters(values);
@@ -38,7 +58,17 @@ public final class DatabaseHelper {
         }
     }
 
-    /** ينفذ إجراء إضافة أو تعديل أو حذف. */
+    /**
+     * ينفذ إجراءً مخزناً لعمليات الإضافة أو التعديل أو الحذف.
+     * <p>
+     * تُربط القيم الممررة كمعاملات موضعية حسب ترتيبها ثم يُنفذ الاستدعاء
+     * عبر {@link CallableStatement} مع إغلاق الاتصال والعبارة تلقائياً.
+     * </p>
+     *
+     * @param procedure اسم الإجراء المخزن المراد استدعاؤه
+     * @param values قيم المعاملات الموضعية بالترتيب؛ يمكن تمرير {@link SqlParameter}
+     *               أو قيم عادية سيتم تغليفها تلقائياً
+     */
     public static void execute(String procedure, Object... values) {
         SqlParameter[] parameters = toParameters(values);
         try (Connection connection = openConnection();
@@ -51,9 +81,20 @@ public final class DatabaseHelper {
     }
 
     /**
+     * يقرأ قيمة تاريخ/وقت SQL Server من {@link ResultSet} منفصل.
+     * <p>
      * Reads SQL Server datetime values from the detached CachedRowSet.
      * CachedRowSet exposes jTDS datetime2 values as strings, so getTimestamp()
      * cannot convert them reliably.
+     * يُستخدم هذا الأسلوب لأن {@link CachedRowSet} قد يعرض قيم {@code datetime2}
+     * القادمة من jTDS كنصوص، مما يجعل {@code getTimestamp()} غير موثوق في هذه الحالة.
+     * تتم قراءة القيمة كنص ثم تحويلها إلى {@link LocalDateTime}.
+     * </p>
+     *
+     * @param rows مجموعة النتائج المنفصلة التي تحتوي على العمود المطلوب
+     * @param column اسم العمود الذي يحتوي على قيمة التاريخ/الوقت
+     * @return قيمة {@link LocalDateTime} المحولة، أو {@code null} إذا كانت القيمة فارغة
+     * @throws SQLException إذا فشل قراءة العمود من مجموعة النتائج
      */
     public static LocalDateTime localDateTime(ResultSet rows, String column) throws SQLException {
         String value = rows.getString(column);

@@ -11,15 +11,36 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/** مستودع المصارف عبر dbo.sp_Banks. */
+/**
+ * مستودع المصارف عبر dbo.sp_Banks؛ لا يحتاج إلى حالة.
+ */
 public final class BankRepository {
+
+    /**
+     * ينشئ مستودع البنوك الجديد؛ لا يحتفظ بحالة لأنه يستدعي الإجراءات المخزنة مباشرة.
+     */
+    public BankRepository() {
+    }
 
     private static final String PROCEDURE = "dbo.sp_Banks";
 
+    /**
+     * يعيد كل المصارف من dbo.sp_Banks.
+     *
+     * @return قائمة المصارف
+     */
     public List<Bank> findAll() {
         return query(ReservationAction.GET_ALL.name());
     }
 
+    /**
+     * يبحث عن المصارف في dbo.sp_Banks باستخدام فلاتر اختيارية.
+     *
+     * @param bankName اسم المصرف (أو جزء منه) للتصفية، أو {@code null} بدون تصفية
+     * @param from تاريخ البداية للتصفية، أو {@code null} بدون حد أدنى
+     * @param to تاريخ النهاية للتصفية، أو {@code null} بدون حد أعلى
+     * @return قائمة المصارف المطابقة
+     */
     public List<Bank> search(String bankName, LocalDate from, LocalDate to) {
         return query(
                 ReservationAction.FILTER.name(),
@@ -30,6 +51,11 @@ public final class BankRepository {
                 to);
     }
 
+    /**
+     * يحفظ مصرفاً عبر dbo.sp_Banks (إضافة إذا كان جديداً أو تعديل إذا كان موجوداً).
+     *
+     * @param bank المصرف المراد حفظه
+     */
     public void save(Bank bank) {
         ReservationAction action = bank.isNew() ? ReservationAction.ADD : ReservationAction.EDIT;
         DatabaseHelper.execute(PROCEDURE,
@@ -39,6 +65,11 @@ public final class BankRepository {
                 bank.getNotes());
     }
 
+    /**
+     * يحذف مصرفاً من dbo.sp_Banks.
+     *
+     * @param id معرّف المصرف المراد حذفه
+     */
     public void delete(int id) {
         DatabaseHelper.execute(PROCEDURE, ReservationAction.DELETE.name(), id);
     }

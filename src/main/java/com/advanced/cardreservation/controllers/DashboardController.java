@@ -16,8 +16,20 @@ import java.text.DecimalFormat;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-/** الشاشة الرئيسية: مؤشرات مهمة عن المعاملات والمصارف والمحيلين. */
+/**
+ * الشاشة الرئيسية: مؤشرات مهمة عن المعاملات والمصارف والمحيلين.
+ * <p>
+ * يعرض مؤشرات ملخصة عن الحجوزات والمعاملات والمصارف والمحيلين، ويقدّم
+ * اختصارات سريعة للانتقال إلى أهم فورمات الإدخال. يُنشئ JavaFX مثيلاً افتراضياً
+ * من هذا المتحكم عند تحميل ملف FXML.
+ * </p>
+ */
 public class DashboardController extends MasterController {
+
+    /**
+     * ينشئ متحكم لوحة التحكم؛ تستخدمه JavaFX عند تحميل ملف FXML.
+     */
+    public DashboardController() { }
 
     @FXML private Label totalTransactionsLabel;
     @FXML private Label purchasedLabel;
@@ -40,6 +52,9 @@ public class DashboardController extends MasterController {
     private static final DecimalFormat MONEY = new DecimalFormat("#,##0.00");
     private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("HH:mm:ss");
 
+    /**
+     * يهيّئ جداول لوحة المعلومات بعد تحميل ملف FXML ويربطها بمصادر البيانات.
+     */
     @FXML
     private void initialize() {
         setupTable(typeTable, "نوع الحجز|label|220", "عدد المعاملات|value|140");
@@ -50,11 +65,23 @@ public class DashboardController extends MasterController {
         banksTable.setItems(bankData);
     }
 
+    /**
+     * يُرجع عنوان الشاشة الرئيسية.
+     *
+     * @return عنوان لوحة المعلومات
+     */
     @Override
     protected String getTitle() {
         return "الشاشة الرئيسية";
     }
 
+    /**
+     * يحدّث مؤشرات وجداول لوحة المعلومات من قاعدة البيانات.
+     * <p>
+     * يجلب الملخص العام وتوزيعات الحجوزات حسب النوع والحالة والمصارف، ثم يعرض
+     * وقت آخر تحديث.
+     * </p>
+     */
     @Override
     protected void refresh() {
         try {
@@ -75,16 +102,25 @@ public class DashboardController extends MasterController {
         }
     }
 
+    /**
+     * ينتقل إلى فورم إدخال الحجوزات لعرض وإدارة الحجوزات.
+     */
     @FXML
     private void showReservations() {
         goTo(FxmlResources.RESERVATION_ENTRY, ReservationEntryController.class);
     }
 
+    /**
+     * يفتح فورم إدخال الحجوزات لإنشاء حجز جديد.
+     */
     @FXML
     private void newReservation() {
         goTo(FxmlResources.RESERVATION_ENTRY, ReservationEntryController.class);
     }
 
+    /**
+     * ينتقل إلى فورم إدخال/إدارة المصارف.
+     */
     @FXML
     private void showBanks() {
         goTo(FxmlResources.BANK_ENTRY, BankEntryController.class);

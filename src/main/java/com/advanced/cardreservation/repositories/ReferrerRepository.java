@@ -11,15 +11,37 @@ import java.util.List;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-/** مستودع المحيلين عبر dbo.sp_Referrers. */
+/**
+ * مستودع المحيلين عبر dbo.sp_Referrers؛ لا يحتاج إلى حالة.
+ */
 public final class ReferrerRepository {
+
+    /**
+     * ينشئ مستودع المُحيلين الجديد؛ لا يحتفظ بحالة لأنه يستدعي الإجراءات المخزنة مباشرة.
+     */
+    public ReferrerRepository() {
+    }
 
     private static final String PROCEDURE = "dbo.sp_Referrers";
 
+    /**
+     * يعيد كل المحيلين من dbo.sp_Referrers.
+     *
+     * @return قائمة المحيلين
+     */
     public List<Referrer> findAll() {
         return query(ReservationAction.GET_ALL.name());
     }
 
+    /**
+     * يبحث عن المحيلين في dbo.sp_Referrers باستخدام فلاتر اختيارية.
+     *
+     * @param fullName الاسم الكامل (أو جزء منه) للتصفية، أو {@code null} بدون تصفية
+     * @param phone رقم الهاتف للتصفية، أو {@code null} بدون تصفية
+     * @param from تاريخ البداية للتصفية، أو {@code null} بدون حد أدنى
+     * @param to تاريخ النهاية للتصفية، أو {@code null} بدون حد أعلى
+     * @return قائمة المحيلين المطابقين
+     */
     public List<Referrer> search(String fullName, String phone, LocalDate from, LocalDate to) {
         return query(
                 ReservationAction.FILTER.name(),
@@ -31,6 +53,11 @@ public final class ReferrerRepository {
                 to);
     }
 
+    /**
+     * يحفظ محيلاً عبر dbo.sp_Referrers (إضافة أو تعديل).
+     *
+     * @param referrer المحيل المراد حفظه
+     */
     public void save(Referrer referrer) {
         ReservationAction action = referrer.isNew() ? ReservationAction.ADD : ReservationAction.EDIT;
         DatabaseHelper.execute(PROCEDURE,
@@ -41,6 +68,11 @@ public final class ReferrerRepository {
                 referrer.getNotes());
     }
 
+    /**
+     * يحذف محيلاً من dbo.sp_Referrers.
+     *
+     * @param id معرّف المحيل المراد حذفه
+     */
     public void delete(int id) {
         DatabaseHelper.execute(PROCEDURE, ReservationAction.DELETE.name(), id);
     }

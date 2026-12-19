@@ -9,13 +9,37 @@ import java.util.List;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+/**
+ * مستودع حسابات مصرف الزبائن عبر dbo.sp_CustomerBankAccounts؛ لا يحتاج إلى حالة.
+ */
 public final class CustomerBankAccountRepository {
+
+    /**
+     * ينشئ مستودع حسابات العملاء البنكية الجديد؛ لا يحتفظ بحالة لأنه يستدعي الإجراءات المخزنة مباشرة.
+     */
+    public CustomerBankAccountRepository() {
+    }
     private static final String PROCEDURE = "dbo.sp_CustomerBankAccounts";
+    /**
+     * يعيد كل حسابات مصرف الزبائن من dbo.sp_CustomerBankAccounts.
+     *
+     * @return قائمة حسابات مصرف الزبائن
+     */
     public List<CustomerBankAccount> findAll() { return query(ReservationAction.GET_ALL.name()); }
+    /**
+     * يحفظ حساب مصرف زبون عبر dbo.sp_CustomerBankAccounts (إضافة أو تعديل).
+     *
+     * @param account حساب مصرف الزبون المراد حفظه
+     */
     public void save(CustomerBankAccount account) {
         DatabaseHelper.execute(PROCEDURE, account.isNew() ? ReservationAction.ADD.name() : ReservationAction.EDIT.name(),
                 account.getId(), account.getCustomerId(), account.getBankId(), clean(account.getAccountNumber()));
     }
+    /**
+     * يحذف حساب مصرف زبون من dbo.sp_CustomerBankAccounts.
+     *
+     * @param id معرّف حساب مصرف الزبون المراد حذفه
+     */
     public void delete(int id) { DatabaseHelper.execute(PROCEDURE, ReservationAction.DELETE.name(), id); }
     private static String clean(String value) { return value == null || value.isBlank() ? null : value.trim(); }
     private static List<CustomerBankAccount> query(Object... parameters) {

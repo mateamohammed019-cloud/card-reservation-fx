@@ -24,8 +24,21 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
-/** فورم إدخال الحجز؛ الأزرار الستة موروثة من MasterController. */
+/**
+ * فورم إدخال الحجز؛ الأزرار الستة موروثة من MasterController.
+ * <p>
+ * يدير إنشاء وتعديل وحذف حجوزات البطاقات، بما في ذلك ربط الحجز بالحساب المصرفي
+ * للزبون ونوع الحصة ونوع الحجز وحالة المعاملة والمحيل، بالإضافة إلى القيم المالية
+ * والتواريخ. يرث الأزرار والسلوك المشترك من {@link MasterController}.
+ * يُنشئ JavaFX مثيلاً افتراضياً من هذا المتحكم عند تحميل ملف FXML.
+ * </p>
+ */
 public class ReservationEntryController extends MasterController {
+
+    /**
+     * ينشئ متحكم إدخال الحجز؛ تستخدمه JavaFX عند تحميل ملف FXML.
+     */
+    public ReservationEntryController() { }
 
     @FXML private TextField cardNumberField;
     @FXML private ComboBox<CustomerBankAccount> accountCombo;
@@ -49,11 +62,21 @@ public class ReservationEntryController extends MasterController {
     private final QuotaTypeRepository quotaTypeRepository = new QuotaTypeRepository();
     private Reservation editing = new Reservation();
 
+    /**
+     * يُرجع عنوان الفورم بحسب وضع الإضافة أو التعديل.
+     *
+     * @return عنوان فورم الحجز
+     */
     @Override
     protected String getTitle() {
         return editing.isNew() ? "حجز جديد" : "تعديل حجز";
     }
 
+    /**
+     * يهيّئ القوائم المرجعية ويستقبل الحجز المطلوب تعديله إن وُجد.
+     *
+     * @param params معاملات اختيارية؛ أول عنصر قد يكون {@link Reservation} للتعديل
+     */
     @Override
     protected void onAttach(Object... params) {
         loadLookups();
@@ -99,6 +122,9 @@ public class ReservationEntryController extends MasterController {
 
     }
 
+    /**
+     * يحدّث الفورم بتحميل بيانات الحجز الجاري عند وجود سجل محفوظ.
+     */
     @Override
     protected void refresh() {
         if (editing.getId() != null) {
@@ -106,6 +132,9 @@ public class ReservationEntryController extends MasterController {
         }
     }
 
+    /**
+     * يمسح جميع حقول الإدخال ويعيد تهيئة نموذج الحجز إلى وضع إضافة جديد.
+     */
     @Override
     protected void clearFields() {
         editing = new Reservation();
@@ -124,6 +153,15 @@ public class ReservationEntryController extends MasterController {
         referrerCombo.getSelectionModel().selectFirst();
     }
 
+    /**
+     * يتحقق من صحة بيانات الحجز قبل الحفظ.
+     * <p>
+     * يفحص اختيار الحساب ونوع الحصة ونوع الحجز والحالة، وصحة القيم الرقمية
+     * والتواريخ.
+     * </p>
+     *
+     * @return {@code true} إذا كانت البيانات صالحة للحفظ، وإلا {@code false}
+     */
     @Override
     protected boolean validateForm() {
         if (accountCombo.getValue() == null || accountCombo.getValue().getId() == null) {
@@ -156,6 +194,9 @@ public class ReservationEntryController extends MasterController {
         return true;
     }
 
+    /**
+     * يجمع قيم الحقول من واجهة الإدخال إلى كائن الحجز الجاري.
+     */
     @Override
     protected void collectForm() {
         editing.setCardNumber(trimToNull(cardNumberField.getText()));
@@ -180,21 +221,37 @@ public class ReservationEntryController extends MasterController {
         editing.setReferrerId(referrer == null ? null : referrer.getId());
     }
 
+    /**
+     * يحفظ الحجز الجاري (إضافة أو تعديل) عبر المستودع.
+     */
     @Override
     protected void persist() {
         repository.save(editing);
     }
 
+    /**
+     * يحذف الحجز الجاري من قاعدة البيانات.
+     */
     @Override
     protected void remove() {
         repository.delete(editing.getId());
     }
 
+    /**
+     * يحدد ما إذا كان هناك حجز محفوظ حالياً في الفورم.
+     *
+     * @return {@code true} إذا كان للحجز معرّف محفوظ
+     */
     @Override
     protected boolean hasRecord() {
         return editing.getId() != null;
     }
 
+    /**
+     * يحمّل حجزاً محدداً من شاشة العرض إلى فورم الإدخال.
+     *
+     * @param item العنصر المحدد، ويُتوقع أن يكون من نوع {@link Reservation}
+     */
     @Override
     protected void loadSelected(Object item) {
         if (item instanceof Reservation) {
@@ -203,6 +260,11 @@ public class ReservationEntryController extends MasterController {
         }
     }
 
+    /**
+     * يُنشئ نص الطباعة لبيانات الحجز الحالي.
+     *
+     * @return نص تفصيلي يمثل بيانات الحجز للطباعة
+     */
     @Override
     protected String printContent() {
         return "رقم الحجز: " + editing.getId() + "\n"
@@ -225,21 +287,41 @@ public class ReservationEntryController extends MasterController {
                 + "ملاحظات: " + (editing.getNotes() == null ? "-" : editing.getNotes());
     }
 
+    /**
+     * يُرجع مسار ملف FXML الخاص بفورم إدخال الحجز.
+     *
+     * @return مسار مورد FXML لفورم الإدخال
+     */
     @Override
     protected String entryFxml() {
         return FxmlResources.RESERVATION_ENTRY;
     }
 
+    /**
+     * يُرجع نوع متحكم الإدخال لهذا الفورم.
+     *
+     * @return صنف متحكم إدخال الحجز
+     */
     @Override
     protected Class<? extends MasterController> entryControllerType() {
         return ReservationEntryController.class;
     }
 
+    /**
+     * يُرجع مسار ملف FXML الخاص بشاشة عرض الحجوزات.
+     *
+     * @return مسار مورد FXML لشاشة العرض
+     */
     @Override
     protected String displayFxml() {
         return FxmlResources.DISPLAY_FORM;
     }
 
+    /**
+     * يُرجع نوع متحكم العرض المرتبط بالحجوزات.
+     *
+     * @return صنف متحكم عرض الحجوزات
+     */
     @Override
     protected Class<? extends MasterListController> displayControllerType() {
         return ReservationDisplayController.class;

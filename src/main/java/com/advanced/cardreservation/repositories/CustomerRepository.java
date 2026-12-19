@@ -9,13 +9,37 @@ import java.util.List;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+/**
+ * مستودع الزبائن عبر dbo.sp_Customers؛ لا يحتاج إلى حالة.
+ */
 public final class CustomerRepository {
+
+    /**
+     * ينشئ مستودع العملاء الجديد؛ لا يحتفظ بحالة لأنه يستدعي الإجراءات المخزنة مباشرة.
+     */
+    public CustomerRepository() {
+    }
     private static final String PROCEDURE = "dbo.sp_Customers";
+    /**
+     * يعيد كل الزبائن من dbo.sp_Customers.
+     *
+     * @return قائمة الزبائن
+     */
     public List<Customer> findAll() { return query(ReservationAction.GET_ALL.name()); }
+    /**
+     * يحفظ زبوناً عبر dbo.sp_Customers (إضافة أو تعديل).
+     *
+     * @param customer الزبون المراد حفظه
+     */
     public void save(Customer customer) {
         DatabaseHelper.execute(PROCEDURE, customer.isNew() ? ReservationAction.ADD.name() : ReservationAction.EDIT.name(),
                 customer.getId(), customer.getFullName(), clean(customer.getPersonalPhone()), clean(customer.getSystemPhone()));
     }
+    /**
+     * يحذف زبوناً من dbo.sp_Customers.
+     *
+     * @param id معرّف الزبون المراد حذفه
+     */
     public void delete(int id) { DatabaseHelper.execute(PROCEDURE, ReservationAction.DELETE.name(), id); }
     private static String clean(String value) { return value == null || value.isBlank() ? null : value.trim(); }
     private static List<Customer> query(Object... parameters) {

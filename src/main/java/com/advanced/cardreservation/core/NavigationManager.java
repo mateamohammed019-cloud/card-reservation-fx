@@ -20,15 +20,29 @@ public final class NavigationManager {
     private final Stage stage;
     private Pane contentArea;
 
+    /**
+     * ينشئ مدير التنقل ويربطه بالنافذة الرئيسية للتطبيق.
+     *
+     * @param stage النافذة الرئيسية ({@link Stage}) التي يُعرض فيها محتوى الشاشات
+     */
     public NavigationManager(Stage stage) {
         this.stage = stage;
     }
 
+    /**
+     * يعيد النافذة الرئيسية المرتبطة بمدير التنقل.
+     *
+     * @return كائن {@link Stage} الخاص بالنافذة الرئيسية
+     */
     public Stage getStage() {
         return stage;
     }
 
-    /** تحميل القشرة الرئيسية ثم فتح الشاشة الرئيسية (Dashboard). */
+    /**
+     * يحمّل القشرة الرئيسية للتطبيق ثم يعرض لوحة البداية (Dashboard) داخلها.
+     *
+     * @throws Exception إذا تعذّر تحميل ملفات FXML أو تهيئة المشهد الرئيسي
+     */
     public void showShell() throws Exception {
         MainShellController shell = new MainShellController();
         Parent root = load(FxmlResources.SHELL, shell);
@@ -46,7 +60,15 @@ public final class NavigationManager {
                 com.advanced.cardreservation.controllers.DashboardController.class);
     }
 
-    /** فتح فورم داخل منطقة المحتوى. */
+    /**
+     * يفتح فورماً داخل منطقة المحتوى في القشرة الرئيسية ويعيد المتحكم بعد تهيئته.
+     *
+     * @param <T>            نوع المتحكم المطلوب ويجب أن يرث من {@link MasterController}
+     * @param fxmlResource   مسار ملف FXML الخاص بالفورم المطلوب عرضه
+     * @param controllerType نوع المتحكم الذي سيتم إنشاؤه وربطه بملف FXML
+     * @param params         معاملات إضافية تُمرَّر إلى المتحكم بعد تحميل الفورم
+     * @return المتحكم الذي تم إنشاؤه وتحميله وعرضه
+     */
     public <T extends MasterController> T goTo(String fxmlResource, Class<T> controllerType, Object... params) {
         if (contentArea == null) {
             throw new IllegalStateException("لم يتم تحميل القشرة الرئيسية بعد.");

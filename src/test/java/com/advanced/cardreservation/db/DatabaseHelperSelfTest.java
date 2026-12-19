@@ -11,9 +11,20 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
-/** تحقق ذاتي بلا اتصال SQL Server وبلا تعديل بيانات المشروع. */
+/**
+ * اختبار ذاتي بسيط لـ {@link DatabaseHelper} باستخدام JDBC مزيف.
+ * <p>
+ * يتحقق هذا الاختبار من ربط المعاملات الموضعية، وبناء نص استدعاء الإجراء
+ * المخزن، وإغلاق الموارد دون الاتصال بـ SQL Server ودون تعديل بيانات المشروع.
+ * </p>
+ */
 public final class DatabaseHelperSelfTest {
 
+    /**
+     * ينفذ سيناريوهات التحقق الذاتي ويطبع النتيجة عند النجاح.
+     *
+     * @param args وسائط سطر الأوامر (غير مستخدمة)
+     */
     public static void main(String[] args) {
         FakeJdbc oneParam = new FakeJdbc(null, null, 1, null);
         DatabaseHelper.setConnectionProviderForTests(oneParam::connection);

@@ -11,12 +11,25 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/** مؤشرات الشاشة الرئيسية عبر dbo.sp_Dashboard. */
+/**
+ * مستودع مؤشرات الشاشة الرئيسية عبر dbo.sp_Dashboard؛ لا يحتاج إلى حالة.
+ */
 public final class DashboardRepository {
+
+    /**
+     * ينشئ مستودع لوحة المعلومات الجديد؛ لا يحتفظ بحالة لأنه يستدعي الإجراءات المخزنة مباشرة.
+     */
+    public DashboardRepository() {
+    }
 
     private static final String PROCEDURE = "dbo.sp_Dashboard";
     private static volatile boolean dashboardProcedureMissing;
 
+    /**
+     * يعيد ملخص مؤشرات لوحة التحكم من dbo.sp_Dashboard (إجراء SUMMARY).
+     *
+     * @return ملخص المؤشرات؛ كائن فارغ إذا لم تتوفر بيانات أو كان الإجراء مخزناً مفقوداً
+     */
     public DashboardSummary summary() {
         DashboardSummary summary = new DashboardSummary();
         ResultSet rows = call("SUMMARY");
@@ -36,8 +49,25 @@ public final class DashboardRepository {
         }
     }
 
+    /**
+     * يعيد تجميع الحجوزات حسب النوع من dbo.sp_Dashboard (إجراء BY_TYPE).
+     *
+     * @return قائمة صفوف لوحة التحكم حسب النوع
+     */
     public List<DashboardRow> byType() { return rows("BY_TYPE"); }
+
+    /**
+     * يعيد تجميع الحجوزات حسب الحالة من dbo.sp_Dashboard (إجراء BY_STATUS).
+     *
+     * @return قائمة صفوف لوحة التحكم حسب الحالة
+     */
     public List<DashboardRow> byStatus() { return rows("BY_STATUS"); }
+
+    /**
+     * يعيد أعلى المصارف من dbo.sp_Dashboard (إجراء TOP_BANKS).
+     *
+     * @return قائمة صفوف أعلى المصارف
+     */
     public List<DashboardRow> topBanks() { return rows("TOP_BANKS"); }
 
     private List<DashboardRow> rows(String action) {

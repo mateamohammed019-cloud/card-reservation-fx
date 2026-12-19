@@ -13,15 +13,34 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Date;
 
-/** مستودع الحجوزات: كل العمليات تمر عبر dbo.sp_Reservations مع @Action. */
+/**
+ * مستودع الحجوزات: كل العمليات تمر عبر dbo.sp_Reservations مع @Action؛ لا يحتاج إلى حالة.
+ */
 public final class ReservationRepository {
+
+    /**
+     * ينشئ مستودع الحجوزات الجديد؛ لا يحتفظ بحالة لأنه يستدعي الإجراءات المخزنة مباشرة.
+     */
+    public ReservationRepository() {
+    }
 
     private static final String PROCEDURE = "dbo.sp_Reservations";
 
+    /**
+     * يعيد كل الحجوزات من dbo.sp_Reservations.
+     *
+     * @return قائمة الحجوزات
+     */
     public List<Reservation> findAll() {
         return query(ReservationAction.GET_ALL.name());
     }
 
+    /**
+     * يبحث عن الحجوزات في dbo.sp_Reservations باستخدام فلاتر اختيارية.
+     *
+     * @param filter كائن الفلاتر (رقم البطاقة، اسم الحامل، النوع، المصرف، الحالة، نطاق التاريخ)
+     * @return قائمة الحجوزات المطابقة
+     */
     public List<Reservation> search(ReservationFilter filter) {
         return query(
                 ReservationAction.FILTER.name(),
@@ -42,6 +61,11 @@ public final class ReservationRepository {
                 filter.getDateTo());
     }
 
+    /**
+     * يحفظ حجزاً عبر dbo.sp_Reservations (إضافة أو تعديل).
+     *
+     * @param reservation الحجز المراد حفظه
+     */
     public void save(Reservation reservation) {
         ReservationAction action = reservation.isNew() ? ReservationAction.ADD : ReservationAction.EDIT;
         DatabaseHelper.execute(PROCEDURE,
@@ -64,6 +88,11 @@ public final class ReservationRepository {
                 clean(reservation.getNotes()));
     }
 
+    /**
+     * يحذف حجزاً من dbo.sp_Reservations.
+     *
+     * @param reservationId معرّف الحجز المراد حذفه
+     */
     public void delete(int reservationId) {
         DatabaseHelper.execute(PROCEDURE, ReservationAction.DELETE.name(), reservationId);
     }
